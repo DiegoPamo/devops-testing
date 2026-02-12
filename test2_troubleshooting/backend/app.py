@@ -1,8 +1,33 @@
 import time
+import math
 from flask import Flask, jsonify, make_response, request
+from flask_cors import CORS 
+from functools import lru_cache
+import numpy as np
+
 
 app = Flask(__name__)
+CORS(app) 
 
+# ======== FIRST SOLUTION ========
+# def calculate_pi() -> float:
+#     return math.pi
+
+# ======== SECOND SOLUTION =======
+# @lru_cache(maxsize=1) 
+# def calculate_pi(iterations: int = 1_000_000) -> float:
+#     pi = 0.0
+#     sign = 1.0
+#     for i in range(iterations):
+#         pi += sign / (2 * i + 1)
+#         sign *= -1.0
+#     return 4.0 * pi
+
+# ======== THIRD SOLUTION  =======
+# def calculate_pi(iterations: int = 1_000_000) -> float:
+#     i = np.arange(iterations)
+#     signs = np.where(i % 2 == 0, 1.0, -1.0)
+#     return 4.0 * np.sum(signs / (2 * i + 1))
 
 def calculate_pi(iterations: int = 1_000_000) -> float:
     pi = 0.0

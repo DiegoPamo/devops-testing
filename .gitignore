@@ -1,0 +1,4 @@
+test1_terraform/.terraform/
+test1_terraform/.terraform.lock.hcl
+test1_terraform/terraform.tfstate
+test1_terraform/terraform.tfstate.backup
