@@ -9,6 +9,7 @@ terraform {
 
 provider "local" {}
 
+# ===== FIRST SOLUTION ======
 locals {
   environments = ["QA", "STG", "PRD"]
   file_numbers = range(1, 11)
@@ -21,6 +22,22 @@ locals {
     }
   }
 }
+
+# ====== SECOND SOLUTION ======
+# locals {
+#   environments = ["QA", "STG", "PRD"]
+#   file_numbers = range(1, 11)
+
+#   file_matrix = merge([
+#     for env in local.environments : {
+#       for num in local.file_numbers :
+#       "${env}/file${num}" => {
+#         env    = env
+#         number = num
+#       }
+#     }
+#   ]...)
+# }
 
 resource "local_file" "qa_file1" {
   for_each = local.file_matrix
